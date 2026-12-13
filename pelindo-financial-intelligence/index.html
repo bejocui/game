@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pelindo Financial Intelligence</title>
+<title>Financial Intelligence</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root{--navy:#10243a;--blue:#2563eb;--ink:#172b42;--muted:#6b7c90;--line:#e5ebf2;--bg:#f4f7fb;--green:#0f9d78;--amber:#b7791f}
@@ -22,11 +22,11 @@ footer{color:var(--muted);font-size:11px;padding:10px 2px 30px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.chart{height:250px}}@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}.metric strong{font-size:20px}}
 </style></head>
 <body>
-<header><div class="eyebrow">Financial analytics • prototype</div><h1>Pelindo Financial Intelligence</h1><div class="sub">Historical performance, financial ratios & AI forecasting workspace</div></header>
+<header><div class="eyebrow">Financial analytics • prototype</div><h1>Financial Intelligence</h1><div class="sub">Historical performance, financial ratios & AI forecasting workspace</div></header>
 <main class="wrap">
 <div class="toolbar"><div class="tabs"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="history">Historical Data</button><button class="tab" data-tab="forecast">AI Forecast</button><button class="tab" data-tab="ratios">Financial Ratios</button></div><span class="status">PROTOTYPE · DATA BELUM DIISI</span></div>
 <div id="overview" class="view">
-<div class="notice" style="margin-bottom:14px"><b>Catatan data:</b> Dashboard ini belum berisi angka aktual Pelindo. Unggah data dari laporan keuangan audited yang sudah diverifikasi. Angka contoh tidak digunakan agar tidak disalahartikan sebagai kinerja perusahaan.</div>
+<div class="notice" style="margin-bottom:14px"><b>Catatan data:</b> Dashboard ini belum berisi angka aktual Company. Unggah data dari laporan keuangan audited yang sudah diverifikasi. Angka contoh tidak digunakan agar tidak disalahartikan sebagai kinerja perusahaan.</div>
 <div class="grid">
 <div class="panel metric"><small>Revenue</small><strong>—</strong><span>Rp miliar • belum tersedia</span></div>
 <div class="panel metric"><small>EBITDA</small><strong>—</strong><span>Rp miliar • belum tersedia</span></div>
@@ -39,12 +39,12 @@ footer{color:var(--muted);font-size:11px;padding:10px 2px 30px}
 <div id="history" class="view" hidden><section class="panel"><h2 class="section-title">Historical Financial Data</h2><p class="muted">Unggah dataset untuk menampilkan data historis. Pastikan seluruh angka menggunakan satuan yang sama (misalnya Rp miliar) dan cakupan konsolidasi yang konsisten.</p><div id="historyTable">Belum ada data.</div></section></div>
 <div id="forecast" class="view" hidden><section class="panel"><h2 class="section-title">TimesFM Forecasting</h2><span class="status">ENGINE BELUM TERHUBUNG</span><p>Antarmuka forecasting sudah disiapkan. Integrasi model TimesFM 2.5 memerlukan layanan Python terpisah untuk memuat checkpoint dan menjalankan inferensi.</p><div class="grid"><div class="panel metric"><small>Forecast Horizon</small><strong>12 bulan</strong><span>Rencana konfigurasi</span></div><div class="panel metric"><small>Model</small><strong>TimesFM 2.5</strong><span>Target model</span></div><div class="panel metric"><small>Prediction Interval</small><strong>Quantiles</strong><span>Jika didukung konfigurasi</span></div><div class="panel metric"><small>Forecast Status</small><strong>—</strong><span>Menunggu backend</span></div></div><div class="notice">Prediksi belum dijalankan dan tidak ada hasil forecast yang ditampilkan. Setelah backend tersedia, hasil perlu diuji dengan backtesting terhadap data historis.</div></section></div>
 <div id="ratios" class="view" hidden><section class="panel"><h2 class="section-title">Financial Ratios</h2><div id="ratioTable">Rasio akan dihitung setelah data diunggah.</div></section></div>
-<footer>Pelindo Financial Intelligence • Prototype • Bukan publikasi resmi Pelindo. Validasi laporan, satuan, tahun buku, dan basis konsolidasi sebelum mengambil keputusan.</footer>
+<footer>Financial Intelligence • Prototype • Bukan publikasi resmi Company. Validasi laporan, satuan, tahun buku, dan basis konsolidasi sebelum mengambil keputusan.</footer>
 </main>
 <script>
 let rows=[];
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.hidden=true);document.getElementById(b.dataset.tab).hidden=false;}));
-document.getElementById('downloadTemplate').onclick=()=>{const csv='year,revenue,ebitda,net_profit,total_assets,total_liabilities,equity\n2022,,,,,,\n2023,,,,,,\n2024,,,,,,\n2025,,,,,,\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pelindo-financial-template.csv';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('downloadTemplate').onclick=()=>{const csv='year,revenue,ebitda,net_profit,total_assets,total_liabilities,equity\n2022,,,,,,\n2023,,,,,,\n2024,,,,,,\n2025,,,,,,\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='financial-data-template.csv';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('csv').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const text=await f.text();const lines=text.trim().split(/\r?\n/);const headers=lines.shift().split(',').map(x=>x.trim());rows=lines.filter(Boolean).map(line=>{const vals=line.split(',');const o={};headers.forEach((h,i)=>o[h]=vals[i]?.trim()??'');return o}).filter(r=>r.year);document.getElementById('uploadStatus').textContent=rows.length+' baris berhasil dibaca dari '+f.name;render()});
 function n(v){const x=Number(String(v??'').replace(/,/g,''));return Number.isFinite(x)?x:null}function fmt(v){return v===null?'—':v.toLocaleString('id-ID',{maximumFractionDigits:2})}
 function render(){const fields=['year','revenue','ebitda','net_profit','total_assets','total_liabilities','equity'];document.getElementById('historyTable').innerHTML='<table><thead><tr>'+fields.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+fields.map(x=>'<td>'+((x==='year')?r[x]:fmt(n(r[x])))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
