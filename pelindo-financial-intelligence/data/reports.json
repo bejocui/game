@@ -1,0 +1,28 @@
+{
+  "reports": [
+    {
+      "year": 2022,
+      "type": "Audited consolidated financial statements",
+      "url": "https://pelindo.id/download/id-laporan-keuangan-audited-tahun-2022",
+      "published": "2023-05-04"
+    },
+    {
+      "year": 2023,
+      "type": "Audited consolidated financial statements",
+      "url": "https://pelindo.id/download/id-laporan-keuangan-audited-tahun-2023",
+      "published": "2024-03-28"
+    },
+    {
+      "year": 2024,
+      "type": "Audited consolidated financial statements",
+      "url": "https://pelindo.id/download/id-laporan-keuangan-audited-tahun-2024",
+      "published": "2025-03-26"
+    },
+    {
+      "year": 2025,
+      "type": "Consolidated financial statements",
+      "url": "https://pelindo.id/download/id-laporan-keuangan-konsolidasian-tahun-2025",
+      "published": "2026-04-01"
+    }
+  ]
+}
