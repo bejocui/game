@@ -1,4 +1,4 @@
-# Pelindo Financial Intelligence
+# Financial Intelligence
 
 Prototype dashboard for historical financial analysis and forecasting experiments.
 
@@ -9,11 +9,11 @@ Prototype dashboard for historical financial analysis and forecasting experiment
 - TimesFM model weights are not bundled in this repository.
 
 ## Deployment
-Vercel project root directory: `pelindo-financial-intelligence`.
+Vercel project root directory: `company-financial-intelligence`.
 No build step is required; this is a static HTML application.
 
 ## Data
-Do not treat sample/demo values as Pelindo actuals. Upload audited financial statements and validate units, periods, and consolidation scope before analysis.
+Do not treat sample/demo values as Company actuals. Upload audited financial statements and validate units, periods, and consolidation scope before analysis.
 
 ## TimesFM integration
 The intended inference backend is a separate Python service using TimesFM 2.5. It must be hosted where model dependencies and weights can be loaded; Vercel serves the frontend and should not be assumed to host the full model runtime.
