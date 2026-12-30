@@ -2,11 +2,13 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 's-maxage=45, stale-while-revalidate=30');
   const raw = String((req.query && req.query.symbols) || '^JKSE,BBCA.JK,BBRI.JK').split(',').slice(0, 35);
   const symbols = Array.from(new Set(raw.map(s => s.trim()).filter(s => /^\^?[A-Z0-9.-]{1,18}$/.test(s))));
+  const ranges = { '1D': ['1d','5m'], '1W': ['5d','30m'], '1M': ['1mo','1d'], '3M': ['3mo','1d'], '6M': ['6mo','1d'], '1Y': ['1y','1d'], '5Y': ['5y','1wk'] };
+  const selectedRange = ranges[String((req.query && req.query.range) || '1Y').toUpperCase()] || ranges['1Y'];
   const quotes = {};
   let history = [];
   await Promise.all(symbols.map(async (symbol) => {
     try {
-      const response = await fetch('https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?range=1y&interval=1d', {
+      const response = await fetch('https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?range=' + selectedRange[0] + '&interval=' + selectedRange[1], {
         headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(12000)
       });
       if (!response.ok) throw new Error('Yahoo Finance HTTP ' + response.status);
