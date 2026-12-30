@@ -33,8 +33,8 @@ function Bike({ steer }) {
   const ref=useRef();
   useFrame((_,d)=>{if(ref.current){ref.current.rotation.z=THREE.MathUtils.damp(ref.current.rotation.z,-steer*.23,d,5);}});
   return <group ref={ref} position={[0,.15,3]}>
-    <mesh position={[0,.75,0]} castShadow><capsuleGeometry args={[.28,.85,5,10]}/><meshStandardMaterial color="#d72f32" metalness:.45 roughness:.3/></mesh>
-    <mesh position={[0,1.12,-.08]} castShadow><sphereGeometry args={[.3,20,14]}/><meshStandardMaterial color="#242b34" metalness:.35/></mesh>
+    <mesh position={[0,.75,0]} castShadow><capsuleGeometry args={[.28,.85,5,10]}/><meshStandardMaterial color="#d72f32" metalness={.45} roughness={.3}/></mesh>
+    <mesh position={[0,1.12,-.08]} castShadow><sphereGeometry args={[.3,20,14]}/><meshStandardMaterial color="#242b34" metalness={.35}/></mesh>
     <mesh position={[0,1.42,-.24]}><boxGeometry args={[.48,.12,.15]}/><meshStandardMaterial color="#e9e9e9" emissive="#f5dca0" emissiveIntensity={.7}/></mesh>
     <mesh position={[0,.48,.42]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.36,.09,12,24]}/><meshStandardMaterial color="#151719"/></mesh>
     <mesh position={[0,.48,-.55]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.36,.09,12,24]}/><meshStandardMaterial color="#151719"/></mesh>
