@@ -1,4 +1,4 @@
-# Wordle Jawa — Tembung Saben Dina
+# Izzadle — Wordle Jawa — Tembung Saben Dina
 
 Game tebak kata Bahasa Jawa dengan pilihan kosakata Ngoko dan Krama.
 
