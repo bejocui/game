@@ -44,15 +44,43 @@ function Bike({ steer }) {
   </group>;
 }
 function Scenery({ route }) {
-  const trees=useMemo(()=>Array.from({length:95},(_,i)=>({x:(i%2?1:-1)*(7+Math.random()*15),z:10-Math.floor(i/2)*3.8,y:Math.random()*1.8,s:.7+Math.random()*1.6})),[]);
+  const trees=useMemo(()=>Array.from({length:150},(_,i)=>{
+    const side=i%2?1:-1, row=Math.floor(i/2);
+    return {x:side*(8+Math.random()*24),z:13-row*2.35,y:0,s:.65+Math.random()*1.25, palm:route===1||route===2};
+  }),[route]);
+  const hills=useMemo(()=>Array.from({length:26},(_,i)=>({
+    x:(i%2?1:-1)*(23+(i%5)*8),z:8-Math.floor(i/2)*12,
+    sx:10+(i%4)*5,sy:7+(i%3)*4,sz:16+(i%5)*5
+  })),[]);
+  const groundColor=route===0?"#a18b68":route===1?"#456f50":"#477b4c";
+  const hillColor=route===0?"#766b59":route===1?"#315d43":"#285d3e";
   return <group>
-    <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.5,-65]}><planeGeometry args={[220,220]}/><meshStandardMaterial color={route===1?"#b3a17b":"#54734c"}/></mesh>
+    <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.62,-65]}><planeGeometry args={[260,260]}/><meshStandardMaterial color={groundColor} roughness={1}/></mesh>
+    {hills.map((h,i)=><mesh key={i} position={[h.x,-.1+h.sy*.32,h.z]} scale={[h.sx,h.sy,h.sz]} castShadow receiveShadow>
+      <icosahedronGeometry args={[1,2]}/><meshStandardMaterial color={i%3===0?hillColor:groundColor} roughness={1} flatShading/>
+    </mesh>)}
+    {route===1&&<group>
+      <mesh rotation={[-Math.PI/2,0,0]} position={[-72,-.35,-65]}><planeGeometry args={[105,250]}/><meshStandardMaterial color="#287e9a" roughness={.35} metalness={.08}/></mesh>
+      {[-1,1].map((s,i)=><mesh key={i} position={[-42+s*5,1.2,-65]} rotation={[0,0,s*.12]}><boxGeometry args={[8,2.2,240]}/><meshStandardMaterial color="#b3a27d" roughness={1}/></mesh>)}
+    </group>}
+    {route===0&&<group>
+      <mesh position={[-48,10,-83]} scale={[1.35,1,1]}><coneGeometry args={[23,31,9,5]}/><meshStandardMaterial color="#62594e" roughness={1} flatShading/></mesh>
+      <mesh position={[-48,25,-83]}><torusGeometry args={[5.3,.8,8,28]}/><meshStandardMaterial color="#403c37" roughness={1}/></mesh>
+      <mesh position={[49,8,-110]}><coneGeometry args={[27,25,8,4]}/><meshStandardMaterial color="#827765" roughness={1} flatShading/></mesh>
+      <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.48,-65]}><planeGeometry args={[230,230]}/><meshStandardMaterial color="#a18b68" roughness={1}/></mesh>
+    </group>}
+    {route===2&&Array.from({length:9},(_,i)=><mesh key={i} position={[i%2?32:-32,1+i*.52,-12-i*15]}><boxGeometry args={[22,1.05,12]}/><meshStandardMaterial color={i%2?"#7d9b52":"#9bad62"} roughness={1}/></mesh>)}
     {trees.map((t,i)=><group key={i} position={[t.x,t.y,t.z]} scale={t.s}>
-      <mesh position={[0,.8,0]}><cylinderGeometry args={[.09,.15,1.6,7]}/><meshStandardMaterial color="#60452e"/></mesh>
-      <mesh position={[0,1.9,0]}><coneGeometry args={[.85,2.3,7]}/><meshStandardMaterial color={route===0?"#46624b":"#2d6746"}/></mesh>
+      <mesh position={[0,.85,0]}><cylinderGeometry args={[.11,.2,1.7,7]}/><meshStandardMaterial color="#60452e"/></mesh>
+      {t.palm?<group position={[0,1.75,0]}>
+        <mesh position={[0,.35,0]}><sphereGeometry args={[.28,8,6]}/><meshStandardMaterial color="#4a6c37"/></mesh>
+        {Array.from({length:7},(_,j)=><mesh key={j} position={[Math.sin(j*.9)*.62,.28-Math.abs(Math.cos(j*.9))*.12,Math.cos(j*.9)*.62]} rotation={[Math.cos(j*.9)*.5,0,Math.sin(j*.9)*.5]}><coneGeometry args={[.18,1.55,5]}/><meshStandardMaterial color="#39784b" roughness={1}/></mesh>)}
+      </group>:<mesh position={[0,1.9,0]}><coneGeometry args={[.9,2.5,7]}/><meshStandardMaterial color={route===0?"#4d6248":"#2d6746"} roughness={1}/></mesh>}
     </group>)}
-    <mesh position={[-25,9,-72]}><coneGeometry args={[18,24,5]}/><meshStandardMaterial color="#65736b"/></mesh>
-    <mesh position={[28,11,-95]}><coneGeometry args={[22,30,5]}/><meshStandardMaterial color="#78877b"/></mesh>
+    <group position={[0,0,-42]}>
+      <mesh position={[-9,1.3,0]}><boxGeometry args={[.18,2.6,.18]}/><meshStandardMaterial color="#f2ead8"/></mesh>
+      <mesh position={[-9,2.35,0]}><boxGeometry args={[2.5,.12,.12]}/><meshStandardMaterial color="#f2ead8"/></mesh>
+    </group>
   </group>;
 }
 function World({ route, steer, speed, running }) {
