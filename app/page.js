@@ -39,7 +39,7 @@ function Bike({ steer }) {
     <mesh position={[0,.48,.42]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.36,.09,12,24]}/><meshStandardMaterial color="#151719"/></mesh>
     <mesh position={[0,.48,-.55]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.36,.09,12,24]}/><meshStandardMaterial color="#151719"/></mesh>
     <mesh position={[0,1.12,.1]}><boxGeometry args={[.8,.08,.08]}/><meshStandardMaterial color="#20252a"/></mesh>
-    <mesh position={[0,1.48,.18]}><boxGeometry args={[1.05,.07,.07]}/><meshStandardMaterial color="#bfc8ce" metalness:.7/></mesh>
+    <mesh position={[0,1.48,.18]}><boxGeometry args={[1.05,.07,.07]}/><meshStandardMaterial color="#bfc8ce" metalness={.7}/></mesh>
     <mesh position={[0,.93,.42]}><boxGeometry args={[.5,.32,.48]}/><meshStandardMaterial color="#181d22"/></mesh>
   </group>;
 }
